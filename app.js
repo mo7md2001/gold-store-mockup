@@ -113,12 +113,12 @@
   var shopGrid = document.getElementById('shopGrid');
   if (shopGrid) {
     var params = new URLSearchParams(location.search);
-    var state = { cat: params.get('cat') || 'all', sort: params.get('sort') || 'featured', q: '' };
+    var state = { cat: params.get('cat') || 'all', sort: params.get('sort') || 'featured', q: '', max: null };
     var chips = document.getElementById('chips');
     chips.innerHTML = '<button class="' + (state.cat === 'all' ? 'on' : '') + '" data-cat="all">الكل</button>' +
       CATS.map(function (c) { return '<button class="' + (state.cat === c.id ? 'on' : '') + '" data-cat="' + c.id + '">' + esc(c.name) + '</button>'; }).join('');
     function paint() {
-      var list = P.filter(function (p) { return (state.cat === 'all' || p.cat === state.cat) && (!state.q || p.name.indexOf(state.q) > -1); });
+      var list = P.filter(function (p) { return (state.cat === 'all' || p.cat === state.cat) && (!state.q || p.name.indexOf(state.q) > -1) && (!state.max || p.price <= state.max); });
       if (state.sort === 'low') list.sort(function (a, b) { return a.price - b.price; });
       if (state.sort === 'high') list.sort(function (a, b) { return b.price - a.price; });
       if (state.sort === 'new') list.reverse();
@@ -138,6 +138,23 @@
     if (search) search.addEventListener('input', function () { state.q = search.value.trim(); paint(); });
     var sort = document.getElementById('sort');
     if (sort) { sort.value = state.sort; sort.addEventListener('change', function () { state.sort = sort.value; paint(); }); }
+    /* price filter, range taken from the real prices on the shelf */
+    var priceMax = document.getElementById('priceMax');
+    var priceOut = document.getElementById('priceOut');
+    if (priceMax) {
+      var all = P.map(function (p) { return p.price; });
+      var lo = Math.floor(Math.min.apply(null, all) / 100) * 100;
+      var hi = Math.ceil(Math.max.apply(null, all) / 100) * 100;
+      priceMax.min = lo; priceMax.max = hi; priceMax.step = 100; priceMax.value = hi;
+      state.max = hi;
+      var setOut = function () { if (priceOut) priceOut.textContent = priceMax.value + ' ج.م'; };
+      setOut();
+      priceMax.addEventListener('input', function () {
+        state.max = +priceMax.value;
+        setOut();
+        paint();
+      });
+    }
     paint();
   }
 
