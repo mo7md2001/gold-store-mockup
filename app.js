@@ -1,4 +1,4 @@
-/* دار الذهب storefront */
+/* سِبيكة storefront */
 (function () {
   var D = window.DATA; if (!D) return;
   var WA = D.site.wa || '201063705088';
@@ -42,7 +42,7 @@
     if (tot) tot.textContent = money(total());
     var co = document.getElementById('checkoutBtn');
     if (co) {
-      var txt = 'مرحبًا دار الذهب، عايز أطلب:\n' + cart.map(function (l) {
+      var txt = 'مرحبًا سِبيكة، عايز أطلب:\n' + cart.map(function (l) {
         var p = byId(l.id); return '• ' + (p ? p.name : l.id) + (l.opt ? ' (' + l.opt + ')' : '') + ' × ' + l.qty;
       }).join('\n') + '\n\nالإجمالي: ' + money(total());
       co.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(txt);
@@ -163,7 +163,7 @@
   if (pdp) {
     var pid = new URLSearchParams(location.search).get('id');
     var p = byId(pid) || P[0];
-    document.title = p.name + ' — دار الذهب';
+    document.title = p.name + ' — سِبيكة';
     var optVals = (p.opt && p.opt.values) ? p.opt.values : null;
     var optSel = optVals ? optVals[0].n : '', qty = 1;
     function priceNow() {
@@ -184,7 +184,7 @@
           optVals.map(function (v) { return '<button data-opt="' + esc(v.n) + '" class="' + (v.n === optSel ? 'on' : '') + '">' + esc(v.n) + (v.d ? ' (+' + v.d + ')' : '') + '</button>'; }).join('') + '</div></div>' : '') +
         '<div class="buy-row"><div class="qty"><button id="qMinus">−</button><span id="qVal">1</span><button id="qPlus">+</button></div>' +
         '<button class="btn btn-emerald" id="addBtn">أضف للسلة — ' + money(priceNow()) + '</button></div>' +
-        '<a class="btn btn-line btn-block" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('مرحبًا دار الذهب، عايز أستفسر عن ' + p.name) + '">اسأل عن القطعة على واتساب ↗</a>' +
+        '<a class="btn btn-line btn-block" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('مرحبًا سِبيكة، عايز أستفسر عن ' + p.name) + '">اسأل عن القطعة على واتساب ↗</a>' +
         '<table class="specs">' + p.specs.map(function (s) { return '<tr><td>' + esc(s[0]) + '</td><td>' + esc(s[1]) + '</td></tr>'; }).join('') + '</table>' +
         '<div class="acc"><details open><summary>الشحن والتأمين <span>−</span></summary><p>توصيل مؤمَّن لكل المحافظات (١٢٠ ج.م) خلال ٢–٣ أيام، أو استلام من فرع الحسين بدون رسوم. الشحنة مؤمَّنة بقيمتها.</p></details>' +
         '<details><summary>الاستبدال والاسترداد <span>+</span></summary><p>استبدال أو استرداد خلال ١٤ يوم بالفاتورة، بشرط عدم الاستخدام وسلامة الشهادة. المصنعية بتتحسب على القطعة البديلة.</p></details>' +
